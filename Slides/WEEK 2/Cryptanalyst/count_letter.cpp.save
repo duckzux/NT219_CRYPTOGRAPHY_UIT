@@ -1,0 +1,36 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+void count_letter(const string &text) {
+    map<char, int> counts; // lưu chữ cái và số lần xuất hiện
+    
+    for (char ch : text) {
+        if (isalpha(ch)) {               // chỉ giữ lại chữ cái
+            char lower = tolower(ch);    // chuyển sang chữ thường
+            if (lower >= 'a' && lower <= 'z')
+                counts[lower]++;
+        }
+    }
+
+    // đưa (char, count) vào vector để sắp xếp
+    vector<pair<char, int>> sort_counts(counts.begin(), counts.end());
+
+    // sắp xếp: giảm dần theo count, tăng dần theo char
+    sort(sort_counts.begin(), sort_counts.end(), [](auto &a, auto &b) {
+        if (a.second != b.second) return a.second > b.second; // nhiều hơn đứng trước
+        return a.first < b.first; // nếu bằng thì theo chữ cái
+    });
+
+    // in kết quả
+    for (auto &p : sort_counts) {
+        cout << p.first << ": " << p.second << "\n";
+    }
+}
+
+int main() {
+    string text;
+    cout << "Cipher text: ";
+    getline(cin, text);
+    count_letter(text);
+    return 0;
+}

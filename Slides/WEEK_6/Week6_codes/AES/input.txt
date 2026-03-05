@@ -1,0 +1,1 @@
+For more info on AES encryption, visit this explanation on AES Encryption. Below is the form to take the inputs for the encryption and decryption.
